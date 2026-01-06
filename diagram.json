@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "Sharon Barrial",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": -60.32, "left": -120, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -201.3,
+      "left": 33,
+      "attrs": { "pin": "15", "temperature": "34.3" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 144.2, "left": 57.6, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc1", "top": 100.6, "left": 100.04, "rotate": 90, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": 154.1, "left": -28.5, "rotate": 90, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "dht1:SDA", "esp:D15", "green", [ "v0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht:SDA", "esp:D14", "green", [ "v19.2", "h-201.5", "v124.8" ] ],
+    [ "dht:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "relay1:VCC", "vcc1:VCC", "red", [ "h-19.2", "v-48" ] ],
+    [ "relay1:GND", "gnd1:GND", "black", [ "h0" ] ],
+    [ "relay1:IN", "esp:D22", "green", [ "h-28.8", "v-144.2" ] ]
+  ],
+  "serialMonitor": { "display": "auto", "newline": "lf", "convertEol": false },
+  "dependencies": {}
+}
